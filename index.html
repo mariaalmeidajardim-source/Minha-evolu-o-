@@ -15,6 +15,8 @@ header{padding:26px 20px 18px;background:linear-gradient(120deg,#f4c9df,#d9cdf6)
 <section id="welcome" class="card" style="margin:18px 15px;padding:22px;border-radius:24px;background:linear-gradient(145deg,#fff,#fbf3ff)">
   <div style="text-align:center;padding:8px 0 16px"><div style="font-size:42px">🌷</div><h1 style="font-size:25px;margin:8px 0">Bem-vindo ao Minha Evolução</h1><p class="muted">Vamos conhecer sua rotina para criar um plano que caiba no seu dia, no seu ritmo.</p></div>
   <h2>1. Como você se identifica?</h2><div class="grid2"><button type="button" class="primary" onclick="chooseProfile('mulher')">🌸 Mulher</button><button type="button" class="primary" onclick="chooseProfile('homem')">💙 Homem</button></div><p id="profileHint" class="hint">Escolha uma opção para continuar.</p>
+  <div id="positiveWelcome" style="display:none;text-align:center;padding:20px 15px;margin:16px 0;border-radius:20px;background:linear-gradient(135deg,#fff0f7,#f1ebff)"><div id="positiveEmoji" style="font-size:38px">✨</div><h2 id="positiveTitle">Que bom ter você aqui!</h2><p id="positiveMessage" style="line-height:1.6">Sua evolução começa com um passo de cada vez. Você merece cuidar de si e acreditar no seu potencial!</p><button type="button" class="primary" style="width:100%" onclick="continueAfterWelcome()">Continuar 💖</button></div>
+  <div id="routineQuestions">
   <h2>2. Quais são seus horários?</h2>
   <label>Que horas você costuma acordar?</label><input id="wakeTime" type="time" value="07:00">
   <label>Que horas costuma dormir?</label><input id="sleepTime" type="time" value="22:00">
@@ -59,7 +61,8 @@ body.setup-pending[data-profile="homem"] button.primary{background:linear-gradie
 <script>
 
 let userProfile=localStorage.getItem('profile')||'';
-function chooseProfile(p){userProfile=p;document.body.dataset.profile=p;$('profileHint').textContent=p==='mulher'?'Perfil feminino selecionado 🌸':'Perfil masculino selecionado 💙';}
+function chooseProfile(p){userProfile=p;document.body.dataset.profile=p;$('profileHint').textContent=p==='mulher'?'Perfil feminino selecionado 🌸':'Perfil masculino selecionado 💙';$('positiveEmoji').textContent=p==='mulher'?'🌸':'💙';$('positiveTitle').textContent=p==='mulher'?'Você é capaz de florescer!':'Você é capaz de chegar longe!';$('positiveMessage').textContent=p==='mulher'?'Que essa jornada seja cheia de amor-próprio, força e pequenas conquistas. Respeite seu ritmo: cada passo conta. Você merece se sentir bem e orgulhosa de si!':'Que essa jornada seja cheia de força, confiança e conquistas. Respeite seu ritmo: cada passo conta. Acredite no seu potencial e tenha orgulho de cada avanço!';$('positiveWelcome').style.display='block';$('routineQuestions').style.display='none';$('positiveWelcome').scrollIntoView({behavior:'smooth',block:'center'});}
+function continueAfterWelcome(){$('positiveWelcome').style.display='none';$('routineQuestions').style.display='block';$('routineQuestions').scrollIntoView({behavior:'smooth',block:'start'});}
 function finishSetup(){
  if(!userProfile){alert('Escolha se você é mulher ou homem para continuar.');return;}
  const routine={profile:userProfile,wake:$('wakeTime').value,sleep:$('sleepTime').value,commitment:$('dailyCommitment').value,commitStart:$('commitStart').value,commitEnd:$('commitEnd').value,morning:$('morningRoutine').value.trim(),exerciseTime:$('exerciseTime').value,avoid:$('avoidTime').value.trim()};

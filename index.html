@@ -42,6 +42,20 @@ header{padding:26px 20px 18px;background:linear-gradient(120deg,#f4c9df,#d9cdf6)
 <div class="foot">Feito com carinho 💗 · Seus dados ficam neste navegador.</div>
 </main>
 <style>body.setup-pending header,body.setup-pending .tabs,body.setup-pending main{display:none}</style>
+<style>
+body.setup-pending{--pink:#9aa3ad;--lilac:#c2c8ce;--ink:#39424c;--muted:#77818c;--line:#e3e7eb;background:linear-gradient(145deg,#f7f8f9,#eef1f3)}
+body.setup-pending header{background:linear-gradient(120deg,#e7eaed,#d8dde2)}
+body.setup-pending .tabs{background:#f7f8f9dd}
+body.setup-pending .tabs button{background:#e8ebee;color:#59636e}
+body.setup-pending button.primary{background:linear-gradient(110deg,#aab2ba,#858f99)}
+body.setup-pending[data-profile="mulher"]{--pink:#e88fbe;--lilac:#a995dc;--ink:#493d55;--muted:#887d91;--line:#f0e4f1;background:linear-gradient(145deg,#fff4fa,#f5f0ff)}
+body.setup-pending[data-profile="mulher"] header{background:linear-gradient(120deg,#f4c9df,#d9cdf6)}
+body.setup-pending[data-profile="mulher"] button.primary{background:linear-gradient(110deg,var(--pink),var(--lilac))}
+body.setup-pending[data-profile="homem"]{--pink:#579bd6;--lilac:#8bafe8;--ink:#29445e;--muted:#71869b;--line:#dceaf5;background:linear-gradient(145deg,#f0f8ff,#edf3ff)}
+body.setup-pending[data-profile="homem"] header{background:linear-gradient(120deg,#c7e4f8,#cbd8f7)}
+body.setup-pending[data-profile="homem"] button.primary{background:linear-gradient(110deg,#579bd6,#8bafe8)}
+</style>
+
 <script>
 
 let userProfile=localStorage.getItem('profile')||'';

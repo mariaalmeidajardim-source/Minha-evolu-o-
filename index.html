@@ -92,6 +92,16 @@ body[data-profile="homem"] .day.today{outline-color:#176b9b}
 body[data-profile="homem"] .demo-card{background:linear-gradient(135deg,#f6f9fb,#e5eef4);border-color:#c8d8e3;border-radius:12px}
 body[data-profile="homem"] .demo-figure{background:linear-gradient(145deg,#cbdde9,#e8f0f5);border-radius:10px}
 body[data-profile="homem"] .demo-tag{color:#176b9b}
+.demo-card{align-items:flex-start;background:linear-gradient(145deg,#fff,#f4f7fb);border:1.5px solid #dce5ed;border-radius:18px;padding:13px}
+.demo-figure{width:124px;height:136px;flex-basis:124px;background:linear-gradient(160deg,#f7fbff,#e9f0f6);border:1px solid #dce5ed;border-radius:14px}
+.demo-copy{padding-top:5px}
+.demo-copy b{font-size:14px;color:#344b60}
+.demo-copy p{font-size:13px;color:#64788b;line-height:1.5}
+.demo-tag{display:inline-block;margin-top:8px;padding:5px 8px;border-radius:20px;background:#eaf1f6;color:#48657d;font-weight:750;font-size:10px}
+body[data-profile="mulher"] .demo-figure{background:linear-gradient(160deg,#fff8fc,#f1eafa);border-color:#ead9e9}
+body[data-profile="mulher"] .demo-tag{background:#f7e8f2;color:#98618b}
+.demo-figure svg{overflow:visible}
+
 body[data-profile="homem"] .food-tips{background:linear-gradient(135deg,#edf5f8,#e4edf4);border-color:#cbd9e2}
 body[data-profile="homem"] .check input{accent-color:#176b9b}
 body[data-profile="homem"] .foot{color:#718596}
@@ -241,7 +251,7 @@ const female=localStorage.getItem('profile')!=='homem';
 const heads={squat:[[52,20],[52,31]],bridge:[[27,66],[27,54]],push:[[24,49],[24,55]],crunch:[[31,47],[40,34]],walk:[[52,18],[52,18]],legstretch:[[52,18],[52,18]],armstretch:[[52,18],[52,18]],lunge:[[52,18],[52,27]],calf:[[52,18],[52,18]],plank:[[20,55],[20,52]],bob:[[52,19],[52,19]]};
 const hair=(point)=>{let [x,y]=point;if(female)return '<path d="M'+(x-8)+' '+(y+1)+' Q'+(x-10)+' '+(y-11)+' '+x+' '+(y-10)+' Q'+(x+11)+' '+(y-10)+' '+(x+9)+' '+(y+2)+' L'+(x+7)+' '+(y+9)+' Q'+(x+5)+' '+(y+3)+' '+(x+5)+' '+(y-2)+' Q'+x+' '+(y+2)+' '+(x-6)+' '+(y-1)+' L'+(x-7)+' '+(y+8)+'Z" fill="#70465e" stroke="none"/><path d="M'+(x+8)+' '+(y-6)+' q10 -5 8 5" fill="none" stroke="#d77caf" stroke-width="2.5"/>';return '<path d="M'+(x-8)+' '+(y+1)+' Q'+(x-9)+' '+(y-10)+' '+x+' '+(y-10)+' Q'+(x+10)+' '+(y-9)+' '+(x+8)+' '+(y+1)+' Q'+x+' '+(y-3)+' '+(x-8)+' '+(y+1)+'Z" fill="#49352f" stroke="none"/>'};
 a+=hair((heads[kind]||heads.bob)[0]);b+=hair((heads[kind]||heads.bob)[1]);
-return '<svg viewBox="0 0 104 112" role="img" aria-label="'+(female?'Mulher':'Homem')+' demonstrando '+kind+'"><g class="pose pose-a" stroke="#624b70" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">'+a+'</g><g class="pose pose-b" stroke="#624b70" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">'+b+'</g><path d="M10 96H94" stroke="#c8b6d8" stroke-width="2" stroke-linecap="round"/></svg>';
+return '<svg viewBox="0 0 104 112" role="img" aria-label="'+(female?'Mulher':'Homem')+' demonstrando '+kind+' em duas etapas"><defs><marker id="demoArrow" markerWidth="5" markerHeight="5" refX="3" refY="2.5" orient="auto"><path d="M0 0L5 2.5L0 5" fill="#d77caf"/></marker></defs><path d="M78 17 Q94 24 84 38" fill="none" stroke="#d77caf" stroke-width="2.5" stroke-dasharray="3 3" marker-end="url(#demoArrow)"/><circle cx="13" cy="14" r="8" fill="#d77caf"/><text x="13" y="17" text-anchor="middle" font-size="8" font-weight="bold" fill="white">1</text><g class="pose pose-a" stroke="#42566b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none">'+a+'</g><g class="pose pose-b" stroke="#42566b" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" fill="none">'+b+'</g><path d="M10 96H94" stroke="#b7c5d1" stroke-width="2.5" stroke-linecap="round"/><text x="52" y="108" text-anchor="middle" font-size="7" font-weight="bold" fill="#71869b">MOVIMENTO</text></svg>';
 }
 function expandWorkoutItems(items){let groups={
 'pernas e glúteos':['Agachamento','Elevação pélvica','Afundo com apoio','Elevação de panturrilha'],
@@ -251,7 +261,7 @@ function expandWorkoutItems(items){let groups={
 'treino de corpo inteiro':['Agachamento','Flexão na parede','Ponte de glúteos','Marcha no lugar'],
 'descanso ou caminhada':['Caminhada leve']
 };return items.flatMap((item,index)=>{let key=String(item).toLowerCase();if(key==='descanso')return [];let match=groups[key];return (match||[item]).map(name=>({name,sourceIndex:index,expanded:!!match}))});}
-function renderDemos(items){let el=$('exerciseDemos');if(!el)return;let list=items.length?items.map(x=>typeof x==='string'?x:x.name):['Agachamento','Elevação pélvica','Flexão na parede'];el.innerHTML=list.map(x=>{let info=demoInfo(x);return '<div class="demo-card"><div class="demo-figure '+info[0]+'">'+demoSvg(info[0])+'</div><div class="demo-copy"><b>'+info[1]+'</b><p>'+info[2]+'</p><span class="demo-tag">🎬 Bonequinho mostrando a posição</span></div></div>'}).join('')||'<p class="muted">Hoje é dia de descanso. Seu corpo também evolui quando recupera as energias. 💜</p>';}
+function renderDemos(items){let el=$('exerciseDemos');if(!el)return;let list=items.length?items.map(x=>typeof x==='string'?x:x.name):['Agachamento','Elevação pélvica','Flexão na parede'];el.innerHTML=list.map(x=>{let info=demoInfo(x);return '<div class="demo-card"><div class="demo-figure '+info[0]+'">'+demoSvg(info[0])+'</div><div class="demo-copy"><b>'+info[1]+'</b><p>'+info[2]+'</p><span class="demo-tag">① Comece → ② acompanhe o movimento</span></div></div>'}).join('')||'<p class="muted">Hoje é dia de descanso. Seu corpo também evolui quando recupera as energias. 💜</p>';}
 function renderWork(){let d=$('workDay').value||weekdays[new Date().getDay()];let raw=workouts[d]||[],items=expandWorkoutItems(raw);$('workList').innerHTML=items.map((x,i)=>'<div class="check"><input type="checkbox"><span>'+x.name+'</span>'+(x.expanded?'':'<button class="smallbtn" onclick="removeExercise(\''+d+'\','+x.sourceIndex+')">×</button>')+'</div>').join('')||'<p class="muted">Dia livre 💜</p>';renderDemos(items.map(x=>x.name));}
 function addExercise(){let n=$('exerciseName').value.trim(),d=$('workDay').value;if(!n)return;(workouts[d]??=[]).push(n);save('workouts',workouts);$('exerciseName').value='';renderWork()}
 function removeExercise(d,i){workouts[d].splice(i,1);save('workouts',workouts);renderWork()}

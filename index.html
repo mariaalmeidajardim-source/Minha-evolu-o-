@@ -28,7 +28,17 @@ header{padding:26px 20px 18px;background:linear-gradient(120deg,#f4c9df,#d9cdf6)
   <button class="primary" style="width:100%" onclick="finishSetup()">✨ Montar minha rotina</button>
   <p class="hint">Você poderá alterar essas informações depois. Seus horários são usados para sugerir lembretes; não substituem sua orientação profissional.</p>
 </section>
+<section id="afterSetup" class="card" style="display:none;max-width:560px;margin:22px auto;padding:30px 22px;text-align:center;border-radius:26px;background:linear-gradient(145deg,#fff,#fbf3ff)">
+  <div id="afterEmoji" style="font-size:54px;margin:8px">🌷</div>
+  <p class="pill" style="margin:8px auto">✨ UM NOVO COMEÇO</p>
+  <h1 id="afterTitle" style="font-size:27px;margin:12px 0">Sua jornada começa agora!</h1>
+  <p id="afterMessage" style="font-size:16px;line-height:1.7;color:var(--muted)">Cada pequena escolha é uma conquista. Faça tudo no seu tempo e celebre cada avanço!</p>
+  <p id="afterName" style="font-weight:750;font-size:18px;margin:20px 0">Estamos felizes por ter você aqui! 💗</p>
+  <button type="button" class="primary" style="width:100%;padding:15px;font-size:16px" onclick="enterApp()">Entrar no meu espaço 💖</button>
+</section>
 <style>
+body.post-setup header,body.post-setup .tabs,body.post-setup main{display:none}
+body.post-setup #afterSetup{display:block!important}
 #welcome{max-width:650px;margin:18px auto}#welcome h2{margin-top:18px}#welcome textarea{width:100%;padding:12px;border:1px solid #e8ddeb;border-radius:12px;font:inherit;color:var(--ink);background:#fffaff}body[data-profile="homem"]{--pink:#579bd6;--lilac:#8bafe8;--ink:#29445e;--muted:#71869b;--line:#dceaf5;background:linear-gradient(145deg,#f0f8ff,#edf3ff)}body[data-profile="homem"] header{background:linear-gradient(120deg,#c7e4f8,#cbd8f7)}body[data-profile="homem"] .tabs{background:#f4f9ffdd}body[data-profile="homem"] .tabs button{background:#e5effa;color:#42617e}body[data-profile="homem"] .day.period{background:#dcecf9;border-color:#9fc8e8}body[data-profile="homem"] .day.pred{background:#e5eaff;border-color:#b8c7f0}
 </style>
 <nav class="tabs">
@@ -67,15 +77,17 @@ function finishSetup(){
  if(!userProfile){alert('Escolha se você é mulher ou homem para continuar.');return;}
  const personName=$('personName').value.trim();if(!personName){alert('Digite seu nome para continuar.');$('personName').focus();return;}localStorage.setItem('personName',personName);const routine={profile:userProfile,name:personName,wake:$('wakeTime').value,sleep:$('sleepTime').value,commitment:$('dailyCommitment').value,commitStart:$('commitStart').value,commitEnd:$('commitEnd').value,morning:$('morningRoutine').value.trim(),exerciseTime:$('exerciseTime').value,avoid:$('avoidTime').value.trim()};
  if(!routine.wake||!routine.sleep){alert('Preencha seus horários de acordar e dormir.');return;}
- localStorage.setItem('profile',userProfile);localStorage.setItem('userRoutine',JSON.stringify(routine));localStorage.setItem('setupDone','yes');localStorage.setItem('welcomeVersion','3');
- $('welcome').style.display='none';document.body.classList.remove('setup-pending');applyProfile();alert('Sua rotina foi salva! Você pode ajustar os lembretes e horários quando quiser. 💗');
+ localStorage.setItem('profile',userProfile);localStorage.setItem('userRoutine',JSON.stringify(routine));localStorage.setItem('setupDone','yes');localStorage.setItem('welcomeVersion','4');
+ $('welcome').style.display='none';document.body.classList.remove('setup-pending');document.body.classList.add('post-setup');applyProfile();
+ const isWoman=userProfile==='mulher';$('afterEmoji').textContent=isWoman?'🌸':'💙';$('afterTitle').textContent=isWoman?'Sua nova fase começa agora!':'Sua jornada começa agora!';$('afterMessage').textContent=isWoman?'Você acabou de dar um passo importante por você. Respeite seu tempo, reconheça suas conquistas e lembre-se: cada pequeno progresso merece ser celebrado.':'Você acabou de dar um passo importante por você. Siga no seu ritmo, valorize cada conquista e lembre-se: a constância transforma pequenos passos em grandes resultados.';$('afterName').textContent=' '+personName+', este espaço é seu. Vamos juntos! '+(isWoman?'💗':'💙');
 }
+function enterApp(){document.body.classList.remove('post-setup');$('afterSetup').style.display='none';applyProfile();}
 function applyProfile(){
  const p=localStorage.getItem('profile')||'mulher';document.body.dataset.profile=p;const n=localStorage.getItem('personName');if($('helloName'))$('helloName').textContent=n?'Olá, '+n+'! 💗':'Olá! 💗';
  const tab=document.querySelector('[data-tab="ciclo"]');if(tab)tab.style.display=p==='homem'?'none':'';
  const cyclePanel=$('ciclo');if(cyclePanel&&p==='homem')cyclePanel.classList.remove('active');
 }
-if(localStorage.getItem('setupDone')!=='yes'||localStorage.getItem('welcomeVersion')!=='3')document.body.classList.add('setup-pending');
+if(localStorage.getItem('setupDone')!=='yes'||localStorage.getItem('welcomeVersion')!=='4')document.body.classList.add('setup-pending');
 const $=id=>document.getElementById(id), today=()=>new Date().toISOString().slice(0,10), read=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}}, save=(k,v)=>localStorage.setItem(k,JSON.stringify(v));
 let meals=read('meals',[{name:'Café da manhã',time:'08:30'},{name:'Lanche da manhã',time:'10:30'},{name:'Almoço',time:'12:00'},{name:'Lanche da tarde',time:'16:00'},{name:'Jantar',time:'19:30'},{name:'Ceia',time:'21:30'}]);
 let weights=read('weights',[]),photos=read('photos',[]),cycle=read('cycle',{start:'2026-12-12',duration:5,length:28,history:['2026-12-12']});
@@ -100,5 +112,5 @@ function renderCycle(){ $('periodStart').value=cycle.start;$('periodDuration').v
 async function notifyPermission(){if(!('Notification'in window)){alert('Este navegador não oferece notificações.');return}let p=await Notification.requestPermission();alert(p==='granted'?'Avisos permitidos! Deixe a página aberta para receber os lembretes.':'Permissão não concedida. Você pode ativar nas configurações do navegador.')}
 let sent={};function checkReminders(){if(!('Notification'in window)||Notification.permission!=='granted')return;let now=new Date(),key=today()+' '+now.toTimeString().slice(0,5);if(meals.some(m=>m.time===key.slice(11)&&!sent[key])){let m=meals.find(m=>m.time===key.slice(11));new Notification('Hora da refeição 💗',{body:'Está na hora de: '+m.name});sent[key]=true}}
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active')});
-$('workDay').innerHTML=weekdays.slice(1).concat(weekdays[0]).map(d=>'<option>'+d+'</option>').join('');$('workDay').value=weekdays[new Date().getDay()];$('workDay').onchange=renderWork;$('weightDate').value=today();$('photoDate').value=today();applyProfile();const savedRoutine=read('userRoutine',{});if(savedRoutine.wake)$('wakeTime').value=savedRoutine.wake;if(savedRoutine.sleep)$('sleepTime').value=savedRoutine.sleep;if(savedRoutine.commitment)$('dailyCommitment').value=savedRoutine.commitment;if(savedRoutine.commitStart)$('commitStart').value=savedRoutine.commitStart;if(savedRoutine.commitEnd)$('commitEnd').value=savedRoutine.commitEnd;if(savedRoutine.morning)$('morningRoutine').value=savedRoutine.morning;if(savedRoutine.exerciseTime)$('exerciseTime').value=savedRoutine.exerciseTime;if(savedRoutine.avoid)$('avoidTime').value=savedRoutine.avoid;if(localStorage.getItem('personName'))$('personName').value=localStorage.getItem('personName');if(localStorage.getItem('setupDone')==='yes'&&localStorage.getItem('welcomeVersion')==='3')$('welcome').style.display='none';renderMeals();renderWork();renderWeights();renderPhotos();renderCycle();setInterval(checkReminders,15000);
+$('workDay').innerHTML=weekdays.slice(1).concat(weekdays[0]).map(d=>'<option>'+d+'</option>').join('');$('workDay').value=weekdays[new Date().getDay()];$('workDay').onchange=renderWork;$('weightDate').value=today();$('photoDate').value=today();applyProfile();const savedRoutine=read('userRoutine',{});if(savedRoutine.wake)$('wakeTime').value=savedRoutine.wake;if(savedRoutine.sleep)$('sleepTime').value=savedRoutine.sleep;if(savedRoutine.commitment)$('dailyCommitment').value=savedRoutine.commitment;if(savedRoutine.commitStart)$('commitStart').value=savedRoutine.commitStart;if(savedRoutine.commitEnd)$('commitEnd').value=savedRoutine.commitEnd;if(savedRoutine.morning)$('morningRoutine').value=savedRoutine.morning;if(savedRoutine.exerciseTime)$('exerciseTime').value=savedRoutine.exerciseTime;if(savedRoutine.avoid)$('avoidTime').value=savedRoutine.avoid;if(localStorage.getItem('personName'))$('personName').value=localStorage.getItem('personName');if(localStorage.getItem('setupDone')==='yes'&&localStorage.getItem('welcomeVersion')==='4')$('welcome').style.display='none';renderMeals();renderWork();renderWeights();renderPhotos();renderCycle();setInterval(checkReminders,15000);
 </script></body></html>

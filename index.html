@@ -220,12 +220,13 @@ function renderDailyStart(){
  const planned=workouts[day]||[],tasks=[];
  if(planned.length)planned.forEach((x,i)=>tasks.push({id:'work-'+i,label:'🏋️ '+x}));
  else tasks.push({id:'rest',label:'💜 Dia de descanso: recupere as energias e respeite seu corpo.'});
- meals.forEach((m,i)=>tasks.push({id:'meal-'+i,label:'🍽️ '+m.time+' — '+m.name}));
- const checks=read('dailyTasks',{}),key=today();$('dailyPlan').innerHTML=tasks.map(t=>'<label class="check"><input type="checkbox" '+(checks[key+'-'+t.id]?'checked':'')+' onchange="toggleDailyTask(\''+key+'-'+t.id+'\',this.checked)"><span>'+t.label+'</span></label>').join('');
+ meals.forEach((m,i)=>tasks.push({id:'meal-'+i,label:'🍽️ '+m.name,time:m.time}));
+ const taskTimes=read('taskTimes',{}),checks=read('dailyTasks',{}),key=today();$('dailyPlan').innerHTML=tasks.map(t=>'<div class="entry row" style="align-items:center;gap:10px"><label class="check" style="flex:1;margin:0"><input type="checkbox" '+(checks[key+'-'+t.id]?'checked':'')+' onchange="toggleDailyTask(\''+key+'-'+t.id+'\',this.checked)"><span>'+t.label+'</span></label><input aria-label="Horário de '+t.label.replace(/'/g,'')+'" type="time" value="'+(t.time||taskTimes[t.id]||'')+'" onchange="setTodayTaskTime(\''+t.id+'\',this.value)" style="max-width:112px"></div>').join('');
  const lines=motivationLines[goalType]||motivationLines.manter,idx=Math.floor(Date.now()/86400000)%lines.length;$('dailyMotivation').textContent='💌 '+lines[idx]+' Marque cada passo conforme fizer!';
 }
 function toggleDailyTask(k,v){let s=read('dailyTasks',{});s[k]=v;save('dailyTasks',s)}
-function renderMeals(){ $('mealList').innerHTML=meals.map((m,i)=>'<div class="entry row"><div><b>'+m.name+'</b><div class="muted">'+m.time+'</div></div><button class="smallbtn" onclick="removeMeal('+i+')">Excluir</button></div>').join('');$('todayMeals').innerHTML=meals.map(m=>'<div class="check"><input type="checkbox"><span>'+m.time+' — '+m.name+'</span></div>').join('')}
+function renderMeals(){ $('mealList').innerHTML=meals.map((m,i)=>'<div class="entry row"><div style="flex:1"><b>'+m.name+'</b><div class="muted">'+m.time+'</div></div><button class="smallbtn" onclick="removeMeal('+i+')">Excluir</button></div>').join('');$('todayMeals').innerHTML=meals.map((m,i)=>'<div class="entry row" style="align-items:center"><span style="flex:1">🍽️ '+m.name+'</span><input aria-label="Horário de '+m.name+'" type="time" value="'+m.time+'" onchange="setTodayTaskTime(\'meal-'+i+'\',this.value)" style="max-width:112px"></div>').join('')}
+function setTodayTaskTime(id,time){if(!time)return;if(id.startsWith('meal-')){const i=Number(id.slice(5));if(meals[i]){meals[i].time=time;meals.sort((a,b)=>a.time.localeCompare(b.time));save('meals',meals);}}else{const times=read('taskTimes',{});times[id]=time;save('taskTimes',times);}renderMeals();renderDailyStart();}
 function addMeal(){let n=$('mealName').value.trim(),t=$('mealTime').value;if(!n||!t)return;meals.push({name:n,time:t});meals.sort((a,b)=>a.time.localeCompare(b.time));save('meals',meals);$('mealName').value='';renderMeals()}
 function removeMeal(i){meals.splice(i,1);save('meals',meals);renderMeals()}
 function demoInfo(name){let n=name.toLowerCase();

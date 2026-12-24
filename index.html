@@ -45,50 +45,17 @@ header{padding:26px 20px 18px;background:linear-gradient(120deg,#f4c9df,#d9cdf6)
 .demo-copy b{font-size:14px}
 .demo-copy p{font-size:12px;line-height:1.45}
 @media(max-width:360px){.demo-card{gap:8px;padding:9px}.demo-figure{width:96px;height:112px;flex-basis:96px}}
-</style><style>#welcome .cover-art{background:radial-gradient(circle at 50% 30%,#fff0fb 0%,#f9d7f3 45%,#e8b4e5 100%);color:#573064}#welcome .cover-title{color:#5c286c}#welcome .cover-title em{color:#d83f9b}#welcome .cover-chips span{background:#fff9;color:#71386e}#welcome .cover-figure svg{display:block;margin:auto;max-height:350px}</style></head>
+</style><style>#welcome .cover-art{background:radial-gradient(circle at 50% 30%,#fff0fb 0%,#f9d7f3 45%,#e8b4e5 100%);color:#573064}#welcome .cover-title{color:#5c286c}#welcome .cover-title em{color:#d83f9b}#welcome .cover-chips span{background:#fff9;color:#71386e}#welcome .cover-figure svg{display:block;margin:auto;max-height:350px}</style><style>#welcome .cover-art{padding:0;background:#f9d7f3;min-height:0}#welcome .cover-3d img{max-width:100%;object-fit:contain}</style></head>
 <body>
 <header><p id="helloName" style="font-size:18px;font-weight:750;margin:0 0 7px;color:var(--ink)">Olá! 💗</p><h1>🌷 Minha Evolução</h1><p>Um passinho de cada vez. Cuide de você!</p><button type="button" class="home-shortcut" onclick="goHome()">⌂ Voltar para o início</button><button type="button" class="home-shortcut" onclick="backToProfileChoice()">↩ Voltar à escolha: homem ou mulher</button></header>
 
 <section id="welcome" class="card" style="margin:18px 15px;padding:0;overflow:hidden;border-radius:24px;background:linear-gradient(145deg,#fff,#fbf3ff)">
   <div class="cover-art">
-    <div class="cover-glow"></div>
-    <div class="cover-top"><span>✨ SEU NOVO COMEÇO</span><span>♡</span></div>
-    <div class="cover-figure" role="img" aria-label="Ilustração de mulher e homem em roupa de academia" style="display:block;margin:12px auto;max-width:390px">
-<svg viewBox="0 0 340 350" width="100%" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="cf" x2="1" y2="1"><stop stop-color="#f59ad8"/><stop offset="1" stop-color="#a958d3"/></linearGradient><linearGradient id="cm" x2="1" y2="1"><stop stop-color="#578bd4"/><stop offset="1" stop-color="#25345f"/></linearGradient><radialGradient id="skin"><stop stop-color="#ffe0c5"/><stop offset="1" stop-color="#d99572"/></radialGradient></defs>
-<ellipse cx="170" cy="335" rx="125" ry="9" fill="#6c397b" opacity=".18"/>
-<g stroke="#573650" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-<!-- mulher -->
-<path d="M80 113Q43 123 49 185Q57 208 79 194L96 111" fill="#53323e"/>
-<path d="M78 224L73 319M112 224L119 319" stroke="#ce8d70" stroke-width="22"/>
-<path d="M64 319Q74 310 85 320L90 330H55Q53 323 64 319M110 319Q120 310 130 320L137 330H106Q104 323 110 319" fill="#fff"/>
-<path d="M72 174Q57 200 64 242L95 246L99 210L103 246L135 242Q138 205 120 174Z" fill="url(#cf)"/>
-<path d="M74 120Q63 130 59 164L53 201M121 120Q138 137 145 169L151 194" fill="none" stroke="#e3a17f" stroke-width="17"/>
-<circle cx="53" cy="204" r="8" fill="url(#skin)"/><circle cx="151" cy="197" r="8" fill="url(#skin)"/>
-<path d="M74 117Q98 105 121 117L127 176Q98 186 69 176Z" fill="url(#cf)"/>
-<path d="M78 123Q97 143 119 123M70 159Q98 169 125 159" fill="none" stroke="#f8b4e2" stroke-width="2"/>
-<rect x="89" y="96" width="17" height="23" rx="7" fill="url(#skin)"/>
-<ellipse cx="98" cy="78" rx="29" ry="34" fill="url(#skin)"/>
-<path d="M68 80Q57 42 91 39Q124 34 129 69Q111 65 102 50Q91 70 68 71Z" fill="#53323e"/>
-<path d="M79 79h5M108 79h5" stroke="#402b38" stroke-width="4"/><path d="M89 93Q98 101 107 93" fill="none" stroke="#a24c6c"/>
-<path d="M73 51Q62 39 72 28Q85 15 96 37" fill="#53323e"/>
-<!-- homem -->
-<path d="M203 228L195 319M248 228L258 319" stroke="#c88d6f" stroke-width="24"/>
-<path d="M185 319Q195 311 207 320L211 330H177Q176 324 185 319M249 319Q259 311 269 320L278 330H245Q244 324 249 319" fill="#fff"/>
-<path d="M188 174Q180 207 185 242L216 242L222 211L228 242L260 242Q266 201 252 174Z" fill="url(#cm)"/>
-<path d="M188 121Q175 129 167 163L159 194M251 121Q270 135 279 166L284 196" fill="none" stroke="#d99b79" stroke-width="20"/>
-<circle cx="159" cy="199" r="9" fill="url(#skin)"/><circle cx="284" cy="201" r="9" fill="url(#skin)"/>
-<path d="M187 116Q219 105 252 116L261 176Q220 188 180 176Z" fill="url(#cm)"/>
-<path d="M190 126Q220 141 249 126" fill="none" stroke="#8db7ec" stroke-width="2"/>
-<rect x="211" y="95" width="19" height="24" rx="7" fill="url(#skin)"/>
-<ellipse cx="220" cy="76" rx="32" ry="35" fill="url(#skin)"/>
-<path d="M188 77Q177 42 205 35Q218 20 231 35Q254 31 254 70Q239 59 233 46Q219 62 188 66Z" fill="#463039"/>
-<path d="M200 78h5M234 78h5" stroke="#402b38" stroke-width="4"/><path d="M210 94Q220 103 231 94" fill="none" stroke="#a24c6c"/>
-</g><g fill="#e78bc9"><path d="M145 28l4 9 9 4-9 4-4 9-4-9-9-4 9-4Z"/><path d="M281 58l3 6 6 3-6 3-3 6-3-6-6-3 6-3Z"/></g></svg></div>
-    <div class="cover-title">Minha<br><em>Evolução</em></div>
-    <p class="cover-phrase">Cuide do seu corpo, conquiste seus objetivos e celebre cada progresso!</p>
-    <div class="cover-chips"><span>💪 Treinos</span><span>🍓 Alimentação</span><span>🌷 Seu progresso</span><span>💗 Motivação diária</span></div>
-    <div class="cover-bottom">Pequenas atitudes,<br>grandes mudanças! ✨</div><button type="button" class="primary" style="position:relative;width:min(100%,330px);padding:16px;font-size:17px;margin-top:18px;background:linear-gradient(110deg,#dc83b7,#9b83d5)" onclick="showNameWelcome()">COMEÇAR ✨</button><div style="margin-top:15px;font-size:12px;letter-spacing:.3px;opacity:.85">Criado por <strong>Maria Antônia de Almeida Jardim</strong> 💗</div>
+    <div class="cover-3d">
+      <img src="./capa-minha-evolucao-3d.jpg" alt="Minha Evolução — mulher e homem treinando juntos" style="display:block;width:100%;height:auto;border-radius:20px 20px 0 0">
+      <button type="button" class="primary" style="display:block;width:calc(100% - 36px);margin:14px auto 18px;padding:16px;font-size:17px;background:linear-gradient(110deg,#dc83b7,#9b83d5)" onclick="showNameWelcome()">COMEÇAR ✨</button>
+      <div style="padding:0 12px 15px;font-size:12px;color:#573064">Criado por <strong>Maria Antônia de Almeida Jardim</strong> 💗</div>
+    </div>
   </div>
   <div id="nameWelcomeScreen" style="display:none;padding:28px 22px;text-align:center;background:linear-gradient(145deg,#fff,#fbf3ff)">
     <div style="font-size:46px">🌷</div><h1 style="font-size:27px;margin:10px 0">Como podemos te chamar?</h1><p class="muted">Digite seu nome para personalizar sua experiência.</p>

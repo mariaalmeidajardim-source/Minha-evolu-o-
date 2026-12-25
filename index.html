@@ -364,4 +364,27 @@ $('workDay').innerHTML=weekdays.slice(1).concat(weekdays[0]).map(d=>'<option>'+d
  };
  input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();window.showPersonalWelcome();}});
 })();
+</script><script>
+(function(){
+ var get=function(id){return document.getElementById(id)};
+ var show=function(el,on){if(el)el.style.setProperty('display',on?'block':'none','important')};
+ function openFlow(){document.body.classList.remove('cover-only','post-setup');document.body.classList.add('setup-pending','profile-selection');show(get('welcome'),true);show(get('afterSetup'),false);show(get('nameWelcomeScreen'),false);show(get('personalWelcomeScreen'),false);show(get('onboardingFlow'),true);show(get('positiveWelcome'),false);show(get('routineQuestions'),false);var cover=get('welcome').querySelector('.cover-art');show(cover,false);}
+ window.showOnboardingFlow=function(){var n=get('startName').value.trim();if(n)get('personName').value=n;openFlow();window.scrollTo(0,0);};
+ window.chooseProfile=function(p){
+ if(p!=='mulher'&&p!=='homem')return;
+ openFlow();
+ userProfile=p;document.body.dataset.profile=p;
+ try{localStorage.setItem('profile',p)}catch(e){}
+ get('profileHint').textContent=p==='mulher'?'Perfil feminino selecionado 🌸':'Perfil masculino selecionado 💙';
+ get('positiveEmoji').textContent=p==='mulher'?'🌸':'💙';
+ get('positiveTitle').textContent=p==='mulher'?'Você é capaz de florescer!':'Você é capaz de chegar longe!';
+ get('positiveMessage').textContent=p==='mulher'?'Que essa jornada seja cheia de amor-próprio, força e pequenas conquistas. Respeite seu ritmo: cada passo conta!':'Que essa jornada seja cheia de força, confiança e conquistas. Respeite seu ritmo: cada passo conta!';
+ show(get('positiveWelcome'),true);show(get('routineQuestions'),false);
+ var tab=document.querySelector('[data-tab="ciclo"]');if(tab)tab.style.display=p==='homem'?'none':'';
+ if(typeof renderWork==='function')renderWork();
+ window.scrollTo(0,Math.max(0,get('positiveWelcome').getBoundingClientRect().top+window.pageYOffset-20));
+ };
+ window.continueAfterWelcome=function(){show(get('positiveWelcome'),false);show(get('routineQuestions'),true);window.scrollTo(0,Math.max(0,get('routineQuestions').getBoundingClientRect().top+window.pageYOffset-20));};
+ window.backToProfileChoice=function(){openFlow();userProfile='';get('profileHint').textContent='Escolha se você é mulher ou homem para continuar. Seus dados salvos permanecem no aplicativo.';window.scrollTo(0,0);};
+})();
 </script></body></html>

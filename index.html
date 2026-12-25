@@ -331,4 +331,36 @@ function goHome(){document.querySelectorAll('.tabs button,.panel').forEach(x=>x.
 document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tabs button,.panel').forEach(x=>x.classList.remove('active'));b.classList.add('active');$(b.dataset.tab).classList.add('active');if(b.dataset.tab==='caminhadas')showWalkMap()});
 $('workDay').innerHTML=weekdays.slice(1).concat(weekdays[0]).map(d=>'<option>'+d+'</option>').join('');$('workDay').value=weekdays[new Date().getDay()];$('workDay').onchange=renderWork;$('weightDate').value=today();$('photoDate').value=today();applyProfile();const savedRoutine=read('userRoutine',{});if(savedRoutine.goalType){goalType=savedRoutine.goalType;$('goalType').value=goalType;}if(savedRoutine.wake)$('wakeTime').value=savedRoutine.wake;if(savedRoutine.sleep)$('sleepTime').value=savedRoutine.sleep;if(savedRoutine.commitment)$('dailyCommitment').value=savedRoutine.commitment;if(savedRoutine.commitStart)$('commitStart').value=savedRoutine.commitStart;if(savedRoutine.commitEnd)$('commitEnd').value=savedRoutine.commitEnd;if(savedRoutine.morning)$('morningRoutine').value=savedRoutine.morning;if(savedRoutine.exerciseTime)$('exerciseTime').value=savedRoutine.exerciseTime;if(savedRoutine.avoid)$('avoidTime').value=savedRoutine.avoid;if(localStorage.getItem('personName'))$('personName').value=localStorage.getItem('personName');if(localStorage.getItem('personName'))$('startName').value=localStorage.getItem('personName');if(localStorage.getItem('setupDone')==='yes'&&localStorage.getItem('welcomeVersion')==='3')$('welcome').style.display='none';renderMeals();renderWalks();renderWork();renderDailyStart();renderWeights();renderPhotos();renderCycle();renderGoal();renderMotivation();renderGoalTips($('goalType').value,'onboardingFoodTips');$('goalType').onchange=()=>renderGoalTips($('goalType').value,'onboardingFoodTips');loadHabitChecks();setInterval(checkReminders,15000);
 </script>
-<style>body.cover-only header,body.cover-only .tabs,body.cover-only main,body.cover-only #afterSetup{display:none!important}body.cover-only #welcome{display:block!important;max-width:480px;margin:18px auto!important}body.cover-only .cover-art{display:block!important}</style><script>(function(){var w=document.getElementById('welcome');if(!w)return;var cover=w.querySelector('.cover-art'),name=document.getElementById('nameWelcomeScreen'),personal=document.getElementById('personalWelcomeScreen'),flow=document.getElementById('onboardingFlow');document.body.classList.add('cover-only');w.style.display='block';window.startCover=function(){document.body.classList.remove('cover-only','post-setup');document.body.classList.add('setup-pending','profile-selection');w.style.display='block';cover.style.setProperty('display','none','important');name.style.display='block';personal.style.display='none';flow.style.display='none';window.scrollTo(0,0);try{document.getElementById('startName').focus({preventScroll:true})}catch(e){}};})();</script></body></html>
+<style>body.cover-only header,body.cover-only .tabs,body.cover-only main,body.cover-only #afterSetup{display:none!important}body.cover-only #welcome{display:block!important;max-width:480px;margin:18px auto!important}body.cover-only .cover-art{display:block!important}</style><script>(function(){var w=document.getElementById('welcome');if(!w)return;var cover=w.querySelector('.cover-art'),name=document.getElementById('nameWelcomeScreen'),personal=document.getElementById('personalWelcomeScreen'),flow=document.getElementById('onboardingFlow');document.body.classList.add('cover-only');w.style.display='block';window.startCover=function(){document.body.classList.remove('cover-only','post-setup');document.body.classList.add('setup-pending','profile-selection');w.style.display='block';cover.style.setProperty('display','none','important');name.style.display='block';personal.style.display='none';flow.style.display='none';window.scrollTo(0,0);try{document.getElementById('startName').focus({preventScroll:true})}catch(e){}};})();</script><script>
+/* Navegação de entrada: não depende de estilos anteriores ou armazenamento */
+(function(){
+ var welcome=document.getElementById('welcome');
+ var cover=welcome.querySelector('.cover-art');
+ var name=document.getElementById('nameWelcomeScreen');
+ var personal=document.getElementById('personalWelcomeScreen');
+ var flow=document.getElementById('onboardingFlow');
+ var input=document.getElementById('startName');
+ var hidden=document.getElementById('personName');
+ function display(el,on){if(el)el.style.setProperty('display',on?'block':'none','important');}
+ function top(){window.scrollTo(0,0);}
+ window.startCover=function(){
+   document.body.classList.remove('cover-only','post-setup');
+   document.body.classList.add('setup-pending','profile-selection');
+   display(welcome,true);display(cover,false);display(name,true);display(personal,false);display(flow,false);display(document.getElementById('afterSetup'),false);top();input.focus();
+ };
+ window.showPersonalWelcome=function(){
+   var n=input.value.trim();
+   if(!n){alert('Digite seu nome para continuar.');input.focus();return;}
+   try{localStorage.setItem('personName',n);}catch(e){}
+   hidden.value=n;
+   document.getElementById('personalWelcomeTitle').textContent='Que bom ter você aqui, '+n+'!';
+   display(cover,false);display(name,false);display(flow,false);display(personal,true);top();
+ };
+ window.showOnboardingFlow=function(){
+   hidden.value=input.value.trim();
+   display(cover,false);display(name,false);display(personal,false);display(flow,true);
+   top();
+ };
+ input.addEventListener('keydown',function(e){if(e.key==='Enter'){e.preventDefault();window.showPersonalWelcome();}});
+})();
+</script></body></html>

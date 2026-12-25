@@ -387,4 +387,48 @@ $('workDay').innerHTML=weekdays.slice(1).concat(weekdays[0]).map(d=>'<option>'+d
  window.continueAfterWelcome=function(){show(get('positiveWelcome'),false);show(get('routineQuestions'),true);window.scrollTo(0,Math.max(0,get('routineQuestions').getBoundingClientRect().top+window.pageYOffset-20));};
  window.backToProfileChoice=function(){openFlow();userProfile='';get('profileHint').textContent='Escolha se você é mulher ou homem para continuar. Seus dados salvos permanecem no aplicativo.';window.scrollTo(0,0);};
 })();
+</script><style>
+#appBackArrow{position:fixed;z-index:1000;top:calc(env(safe-area-inset-top) + 12px);left:14px;width:46px;height:46px;border-radius:50%;border:1px solid #ffffffaa;background:#fff9;color:#765087;box-shadow:0 3px 14px #493d5525;font-size:26px;line-height:1;display:none;align-items:center;justify-content:center;cursor:pointer;-webkit-tap-highlight-color:transparent}
+#appBackArrow:focus-visible{outline:3px solid var(--pink);outline-offset:3px}
+body[data-profile="homem"] #appBackArrow{color:#245b7c}
+</style>
+<button id="appBackArrow" type="button" aria-label="Voltar para a tela anterior" title="Voltar">‹</button>
+<script>
+(function(){
+ var stage='cover', tabs=[];
+ var arrow=document.getElementById('appBackArrow');
+ function setStage(s){stage=s;arrow.style.display=s==='cover'?'none':'flex';}
+ function top(){window.scrollTo(0,0);}
+ function wrap(name,after){var old=window[name];window[name]=function(){var result=old.apply(this,arguments);after.apply(this,arguments);return result;};}
+ function showCover(){
+ document.body.classList.remove('setup-pending','profile-selection','post-setup');document.body.classList.add('cover-only');
+ document.getElementById('welcome').style.setProperty('display','block','important');
+ document.getElementById('welcome').querySelector('.cover-art').style.setProperty('display','block','important');
+ ['nameWelcomeScreen','personalWelcomeScreen','onboardingFlow','afterSetup'].forEach(function(id){document.getElementById(id).style.setProperty('display','none','important')});
+ setStage('cover');top();
+ }
+ wrap('startCover',function(){setStage('name')});
+ wrap('showPersonalWelcome',function(){if(document.getElementById('startName').value.trim())setStage('personal')});
+ wrap('showOnboardingFlow',function(){setStage('profile')});
+ wrap('chooseProfile',function(){setStage('positive')});
+ wrap('continueAfterWelcome',function(){setStage('routine')});
+ wrap('finishSetup',function(){if(document.body.classList.contains('post-setup'))setStage('ready')});
+ wrap('enterApp',function(){tabs=[];setStage('app')});
+ wrap('backToProfileChoice',function(){setStage('profile')});
+ function restoreAppTab(id){document.querySelectorAll('.tabs button,.panel').forEach(function(el){el.classList.remove('active')});var b=document.querySelector('.tabs button[data-tab="'+id+'"]'),panel=document.getElementById(id);if(b)b.classList.add('active');if(panel)panel.classList.add('active');top()}
+ document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){var current=document.querySelector('.tabs button.active');if(current&&current.dataset.tab!==b.dataset.tab)tabs.push(current.dataset.tab)},true)});
+ arrow.addEventListener('click',function(){
+ switch(stage){
+ case 'name':showCover();break;
+ case 'personal':window.startCover();break;
+ case 'profile':document.body.classList.remove('cover-only');document.body.classList.add('setup-pending','profile-selection');document.getElementById('onboardingFlow').style.setProperty('display','none','important');document.getElementById('personalWelcomeScreen').style.setProperty('display','block','important');setStage('personal');top();break;
+ case 'positive':window.backToProfileChoice();break;
+ case 'routine':window.chooseProfile(document.body.dataset.profile||'mulher');break;
+ case 'ready':window.showOnboardingFlow();window.chooseProfile(document.body.dataset.profile||'mulher');window.continueAfterWelcome();break;
+ case 'app':if(tabs.length){restoreAppTab(tabs.pop())}else{showCover()}break;
+ default:showCover();
+ }
+ });
+ setStage('cover');
+})();
 </script></body></html>
